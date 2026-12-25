@@ -21,3 +21,13 @@ Le chemin S3 permet de conserver plusieurs versions logiques du modèle, comme v
 Le retour à v1 a été rapide parce que le modèle était déjà présent dans Ollama sur l'instance EC2. Le script a détecté sa présence et n'a pas eu besoin de le télécharger à nouveau. Avec 20 versions, il faudrait prévoir suffisamment d'espace disque, une politique de nettoyage des anciens modèles et une stratégie de conservation des versions importantes pour permettre les retours arrière.
 
 Bonus A — Test de basculement direct entre v1 et v2 réalisé avec succès.
+
+10.5 — Questions
+
+1. Quel modèle est en service après le dernier commit ?
+
+mon-assistant:v2.
+
+2. Pourquoi ?
+
+Le pipeline CI/CD utilise toujours deploy/modele.env comme configuration principale. Comme ce fichier indique mon-assistant et v2, chaque nouveau déploiement réactive automatiquement cette version, même si un changement manuel avait été effectué auparavant.
