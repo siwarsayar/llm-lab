@@ -1,15 +1,14 @@
-```bash
 #!/bin/bash
 # Déploie le modèle décrit dans deploy/modele.env.
 # Lancé par le pipeline (job deploy), depuis la racine du dépôt, sur l'instance.
 set -euo pipefail
 
 source deploy/modele.env
-LLM_DIR=${LLM_DIR:-/opt/llm}
-DEPOT=$(pwd)
-NOM="$MODEL_NOM:$MODEL_VERSION"
-FICHIER="$LLM_DIR/.modele-en-cours.gguf"
-trap 'rm -f "$FICHIER"' EXIT
+LLM_DIR=${LLM_DIR:-/opt/llm}                  # dossier de l'application sur l'instance
+DEPOT=$(pwd)                                  # copie du dépôt préparée par le pipeline
+NOM="$MODEL_NOM:$MODEL_VERSION"               # ex. eps-assistant:v1
+FICHIER="$LLM_DIR/.modele-en-cours.gguf"      # sur le disque : /tmp est en mémoire vive sur Amazon Linux 2023
+trap 'rm -f "$FICHIER"' EXIT                  # en cas d'échec, ne pas laisser 2 Go sur le disque
 
 ollama() { (cd "$LLM_DIR" && docker compose exec -T ollama ollama "$@"); }
 
@@ -40,4 +39,3 @@ sed -i "s|^MODEL=.*|MODEL=$NOM|" "$LLM_DIR/.env"
 sed -i '/^SYSTEM_PROMPT=/d' "$LLM_DIR/.env"
 printf 'SYSTEM_PROMPT="%s"\n' "$SYSTEM_PROMPT" >> "$LLM_DIR/.env"
 echo "Fichier .env mis à jour : l'étape suivante du pipeline redémarre l'application"
-
