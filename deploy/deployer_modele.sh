@@ -40,4 +40,4 @@ sed -i "s|^MODEL=.*|MODEL=$NOM|" "$LLM_DIR/.env"
 sed -i '/^SYSTEM_PROMPT=/d' "$LLM_DIR/.env"
 printf 'SYSTEM_PROMPT="%s"\n' "$SYSTEM_PROMPT" >> "$LLM_DIR/.env"
 echo "Fichier .env mis à jour : l'étape suivante du pipeline redémarre l'application"
-```
+
