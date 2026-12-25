@@ -19,3 +19,5 @@ Le chemin S3 permet de conserver plusieurs versions logiques du modèle, comme v
 ### 5. Pourquoi le retour à v1 a-t-il été si rapide ? Que faudrait-il prévoir si l'on déployait 20 versions successives ?
 
 Le retour à v1 a été rapide parce que le modèle était déjà présent dans Ollama sur l'instance EC2. Le script a détecté sa présence et n'a pas eu besoin de le télécharger à nouveau. Avec 20 versions, il faudrait prévoir suffisamment d'espace disque, une politique de nettoyage des anciens modèles et une stratégie de conservation des versions importantes pour permettre les retours arrière.
+
+Bonus A — Test de basculement direct entre v1 et v2 réalisé avec succès.
